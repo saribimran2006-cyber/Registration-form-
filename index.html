@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    form {
+      background-color: white;
+      padding: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+      border: 1px solid #ccc;
+    }
+
+    fieldset {
+      margin-bottom: 20px;
+      padding: 15px;
+      border: 1px solid #999;
+    }
+
+    legend {
+      font-weight: bold;
+      color: #333;
+      font-size: 16px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="number"],
+    input[type="file"],
+    select {
+      width: 100%;
+      padding: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    input[type="radio"] {
+      margin-right: 5px;
+    }
+
+    .radio-label {
+      display: inline;
+      margin-right: 15px;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+      display: none;
+    }
+
+    input[type="submit"] {
+      display: block;
+      margin: 10px auto 0 auto;
+      padding: 8px 30px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Registration Form</h1>
+
+  <form id="myForm" onsubmit="return validateForm()">
+
+    <!-- Fieldset 1: Bio Data -->
+    <fieldset>
+      <legend>Bio Data</legend>
+
+      <label for="name">Name: *</label>
+      <input type="text" id="name" placeholder="Enter your name" />
+      <span class="error" id="nameError">Name is required.</span>
+
+      <label for="password">Password: *</label>
+      <input type="password" id="password" placeholder="5 to 10 characters" />
+      <span class="error" id="passwordError">Password must be between 5 and 10 characters.</span>
+
+      <label for="dob">Date of Birth: *</label>
+      <input type="date" id="dob" />
+      <span class="error" id="dobError">Date of birth is required.</span>
+
+      <label for="profilePic">Profile Picture:</label>
+      <input type="file" id="profilePic" accept="image/*" />
+
+      <label>Gender: *</label>
+      <label class="radio-label"><input type="radio" name="gender" value="male" /> Male</label>
+      <label class="radio-label"><input type="radio" name="gender" value="female" /> Female</label>
+      <label class="radio-label"><input type="radio" name="gender" value="other" /> Other</label>
+      <span class="error" id="genderError">Please select a gender.</span>
+
+      <label for="nationality">Nationality: *</label>
+      <select id="nationality">
+        <option value="">-- Select Nationality --</option>
+        <option value="pakistani">Pakistani</option>
+        <option value="american">American</option>
+        <option value="british">British</option>
+        <option value="canadian">Canadian</option>
+        <option value="indian">Indian</option>
+        <option value="other">Other</option>
+      </select>
+      <span class="error" id="nationalityError">Please select a nationality.</span>
+
+      <label for="city">City: *</label>
+      <select id="city">
+        <option value="">-- Select City --</option>
+        <option value="karachi">Karachi</option>
+        <option value="lahore">Lahore</option>
+        <option value="islamabad">Islamabad</option>
+        <option value="rawalpindi">Rawalpindi</option>
+        <option value="peshawar">Peshawar</option>
+        <option value="quetta">Quetta</option>
+        <option value="multan">Multan</option>
+      </select>
+      <span class="error" id="cityError">Please select a city.</span>
+
+    </fieldset>
+
+    <!-- Fieldset 2: Professional Experience -->
+    <fieldset>
+      <legend>Professional Experience</legend>
+
+      <label for="experience">Total Professional Experience (years): *</label>
+      <input type="number" id="experience" placeholder="Minimum 5 years" min="5" />
+      <span class="error" id="experienceError">Experience must be at least 5 years.</span>
+
+      <label for="qualification">Qualification: *</label>
+      <select id="qualification">
+        <option value="">-- Select Qualification --</option>
+        <option value="matric">Matriculation</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="bachelor">Bachelor's Degree</option>
+        <option value="master">Master's Degree</option>
+        <option value="phd">PhD</option>
+      </select>
+      <span class="error" id="qualificationError">Please select your qualification.</span>
+
+    </fieldset>
+
+    <!-- Fieldset 3: Other Details -->
+    <fieldset>
+      <legend>Other Details</legend>
+
+      <label for="subjects">Favourite Subjects: * (Hold Ctrl to select multiple)</label>
+      <select id="subjects" multiple style="height: 120px;">
+        <option value="math">Mathematics</option>
+        <option value="physics">Physics</option>
+        <option value="chemistry">Chemistry</option>
+        <option value="biology">Biology</option>
+        <option value="cs">Computer Science</option>
+        <option value="english">English</option>
+        <option value="history">History</option>
+        <option value="economics">Economics</option>
+      </select>
+      <span class="error" id="subjectsError">Please select at least one subject.</span>
+
+    </fieldset>
+
+    <input type="submit" value="Submit" />
+
+  </form>
+
+  <script>
+    function validateForm() {
+      var isValid = true;
+
+      // Hide all errors first
+      var errors = document.querySelectorAll('.error');
+      for (var i = 0; i < errors.length; i++) {
+        errors[i].style.display = 'none';
+      }
+
+      // Check Name
+      var name = document.getElementById('name').value;
+      if (name.trim() == '') {
+        document.getElementById('nameError').style.display = 'block';
+        isValid = false;
+      }
+
+      // Check Password
+      var password = document.getElementById('password').value;
+      if (password.length < 5 || password.length > 10) {
+        document.getElementById('passwordError').style.display = 'block';
+        isValid = false;
+      }
+
+      // Check Date of Birth
+      var dob = document.getElementById('dob').value;
+      if (dob == '') {
+        document.getElementById('dobError').style.display = 'block';
+        isValid = false;
+      }
+
+      // Check Gender
+      var gender = document.querySelector('input[name="gender"]:checked');
+      if (gender == null) {
+        document.getElementById('genderError').style.display = 'block';
+        isValid = false;
+      }
+
+      // Check Nationality
+      var nationality = document.getElementById('nationality').value;
+      if (nationality == '') {
+        document.getElementById('nationalityError').style.display = 'block';
+        isValid = false;
+      }
+
+      // Check City
+      var city = document.getElementById('city').value;
+      if (city == '') {
+        document.getElementById('cityError').style.display = 'block';
+        isValid = false;
+      }
+
+      // Check Experience
+      var experience = document.getElementById('experience').value;
+      if (experience == '' || parseInt(experience) < 5) {
+        document.getElementById('experienceError').style.display = 'block';
+        isValid = false;
+      }
+
+      // Check Qualification
+      var qualification = document.getElementById('qualification').value;
+      if (qualification == '') {
+        document.getElementById('qualificationError').style.display = 'block';
+        isValid = false;
+      }
+
+      // Check Subjects
+      var subjects = document.getElementById('subjects');
+      if (subjects.selectedOptions.length == 0) {
+        document.getElementById('subjectsError').style.display = 'block';
+        isValid = false;
+      }
+
+      if (isValid) {
+        alert('Form submitted successfully!');
+      }
+
+      return false;
+    }
+  </script>
+
+</body>
+</html>
